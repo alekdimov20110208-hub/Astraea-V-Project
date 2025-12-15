@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <link rel="icon" type="image/png" href="Gemini_Generated_Image_wzkkx0wzkkx0wzkk.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astraea OS | Контролен панел</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="space-theme">
+<div id="boot-screen">
+    <div id="boot-text"></div>
+</div>
+ <nav class="navbar">
+    <div class="nav-left">
+        <div class="logo-box">
+            <span class="logo-main">ASTRAEA-V</span>
+            <span class="logo-sub">SYSTEMS ONLINE</span>
+        </div>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active"><span>01</span> НАЧАЛО</a></li>
+        <li><a href="crew.html" class="nav-link"><span>02</span> ЕКИПАЖ</a></li>
+        <li><a href="status.html" class="nav-link"><span>03</span> СТАТУС</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <div class="system-time" id="nav-time">00:00:00</div>
+        <div class="signal-icon">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </div>
+</nav>
+
+  <main class="home-container">
+    <div class="split-screen">
+        <section class="visual-side">
+            <h1 class="glitch-text">ASTRAEA <span style="color:var(--neon-pink)">OS</span></h1>
+            <p class="subtitle">ВЕРСИЯ: 5.4.1 [BETA]</p>
+            
+            <div class="grid-menu vertical">
+                <button onclick="location.href='status.html'">► ОТВОРИ СТАТУС ПАНЕЛ</button>
+                <button onclick="location.href='crew.html'">► ДОСИЕТА НА ЕКИПАЖА</button>
+               <button id="weapon-btn" class="system-btn offline" onclick="toggleWeapons()">
+    ОРЪЖЕЙНИ СИСТЕМИ: <span id="weapon-status">OFFLINE</span>
+</button>
+            </div>
+        </section>
+
+        <section class="text-side">
+            <div class="text-block">
+                <h3>/// ДОКЛАД НА МИСИЯТА ///</h3>
+                <p><strong>Ден 452:</strong> Корабът навлезе успешно в мъглявината "Конска глава". Сензорите засичат повишени нива на йонизираща радиация, но щитовете държат стабилно на 98%. Екипажът е в хибернация, с изключение на дежурния офицер.</p>
+                <br>
+                <p><strong>Цел на мисията:</strong> Събиране на проби от тъмна материя и картографиране на непознати сектори отвъд границите на Федерацията. Очаквано време за пристигване в точка Омега: 3 месеца.</p>
+            </div>
+
+            <div class="text-block warning-block">
+                <h3>⚠ ПОСЛЕДНИ ПРЕДУПРЕЖДЕНИЯ</h3>
+                <ul>
+                    <li>[08:00] Засечена аномалия в Двигател 3.</li>
+                    <li>[09:15] Препоръчва се диагностика на животоподдържащата система.</li>
+                    <li>[10:30] Ниско налягане в хидравличния отсек.</li>
+                </ul>
+            </div>
+            
+            <div class="technical-specs">
+                <small>CPU LOAD: 34% | MEMORY: 12TB FREE | NET: SECURE</small>
+            </div>
+        </section>
+    </div>
+    <div class="panel full-width">
+    <h3>ПОДРОБНА СИСТЕМНА ДИАГНОСТИКА</h3>
+    <table class="sci-fi-table">
+        <thead>
+            <tr>
+                <th>СИСТЕМА ID</th>
+                <th>МОДУЛ</th>
+                <th>СТАТУС</th>
+                <th>ТЕМПЕРАТУРА</th>
+                <th>КОНСУМАЦИЯ</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SYS-001</td>
+                <td>Главен Двигател</td>
+                <td style="color:#0f0">АКТИВЕН</td>
+                <td>4500 K</td>
+                <td>120 GW</td>
+            </tr>
+            <tr>
+                <td>SYS-002</td>
+                <td>Кислороден филтър А</td>
+                <td style="color:#0f0">АКТИВЕН</td>
+                <td>293 K</td>
+                <td>5 GW</td>
+            </tr>
+            <tr>
+                <td>SYS-003</td>
+                <td>Гравитационен генератор</td>
+                <td style="color:orange">ВНИМАНИЕ</td>
+                <td>350 K</td>
+                <td>45 GW</td>
+            </tr>
+            <tr>
+                <td>SYS-004</td>
+                <td>Квантов комуникатор</td>
+                <td style="color:red">ОФЛАЙН</td>
+                <td>0 K</td>
+                <td>0 GW</td>
+            </tr>
+            <tr>
+                <td>SYS-005</td>
+                <td>Хидропоника</td>
+                <td style="color:#0f0">АКТИВЕН</td>
+                <td>298 K</td>
+                <td>12 GW</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<section class="command-center-wide">
+    <div class="panel-header-large">
+        <div class="header-left">
+            <span class="pulse-dot"></span>
+            <h2>ТАКТИЧЕСКИ ИНТЕРФЕЙС ЗА УПРАВЛЕНИЕ (ASTRAEA_CMD)</h2>
+        </div>
+        <div class="header-right">СТАТУС: СИСТЕМАТА Е ГОТОВА</div>
+    </div>
+    
+    <div class="table-scroll">
+        <table class="manual-table">
+            <thead>
+                <tr>
+                    <th><span class="icon">#</span> КОМАНДА</th>
+                    <th><span class="icon">📜</span> ОПИСАНИЕ И ФУНКЦИЯ</th>
+                    <th><span class="icon">🔒</span> НИВО НА ДОСТЪП</th>
+                    <th><span class="icon">⚡</span> СИСТЕМЕН ЕФЕКТ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>help</code></td>
+                    <td>Извежда списък с всички налични директиви и наръчник за работа.</td>
+                    <td><span class="acc-low">PUBLIC</span></td>
+                    <td class="eff-info">UI_OVERLAY_DISPLAY</td>
+                </tr>
+                <tr>
+                    <td><code>alert</code></td>
+                    <td>Активира "Red Alert". Включва аларми и променя визията на кораба.</td>
+                    <td><span class="acc-mid">OFFICER</span></td>
+                    <td class="eff-red">GLOBAL_RED_ALERT</td>
+                </tr>
+                <tr>
+                    <td><code>safe</code></td>
+                    <td>Деактивира бойния режим и връща стандартни параметри.</td>
+                    <td><span class="acc-mid">OFFICER</span></td>
+                    <td class="eff-blue">SYSTEM_STABILIZE</td>
+                </tr>
+                <tr>
+                    <td><code>scan</code></td>
+                    <td>Стартира радарно търсене на обекти в текущия сектор.</td>
+                    <td><span class="acc-mid">SCIENCE</span></td>
+                    <td class="eff-blue">RADAR_SWEEP_ACTIVE</td>
+                </tr>
+                <tr>
+                    <td><code>warp</code></td>
+                    <td>Инициира скок в хиперпространството (визуален ефект).</td>
+                    <td><span class="acc-high">PILOT</span></td>
+                    <td class="eff-blue">WARP_DRIVE_VISUAL</td>
+                </tr>
+                <tr>
+                    <td><code>stealth</code></td>
+                    <td>Активира маскировка. Намалява прозрачността на интерфейса.</td>
+                    <td><span class="acc-high">SPECIALIST</span></td>
+                    <td class="eff-gray">CLOAK_ENGAGED</td>
+                </tr>
+                <tr>
+                    <td><code>logs</code></td>
+                    <td>Извлича тайни записи от паметта на мисията.</td>
+                    <td><span class="acc-high">CAPTAIN</span></td>
+                    <td class="eff-gray">DATA_STREAM_OPEN</td>
+                </tr>
+                <tr>
+                    <td><code>self-destruct</code></td>
+                    <td>Инициира фатално претоварване на реактора.</td>
+                    <td><span class="acc-crit">ADMIN</span></td>
+                    <td class="eff-red">CRITICAL_EXIT</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</main>
+
+<script>
+    const text = "ONLINE_";
+    let i = 0;
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("typing-text").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 200);
+        }
+    }
+    window.onload = typeWriter;
+</script>
+<div class="news-ticker-bar">
+    <div class="ticker-content">
+        <span>⚠ ВНИМАНИЕ: Слънчево изригване в сектор 7</span> • 
+        <span>СИСТЕМЕН АНАЛИЗ: Завършен (100%)</span> • 
+        <span>ПРИХВАЩАНЕ НА СИГНАЛ: Неизвестен източник...</span> • 
+        <span>ТЕМПЕРАТУРА НА КОРПУСА: -240°C</span> • 
+        <span>ОБНОВЯВАНЕ НА СОФТУЕРА: Изисква се рестарт</span> •
+    </div>
+</div>
+<div class="terminal-input-area">
+    <span>ASTRAEA_CMD:</span>
+    <input type="text" id="terminal-input" placeholder="Въведете команда (напр. help)...">
+</div>
+    <footer class="main-footer">
+        <p>© 2025 Astraea Galactic Corp. | бананов шейк</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
