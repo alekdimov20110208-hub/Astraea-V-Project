@@ -156,7 +156,12 @@ const bootStrings = [
 function runBoot() {
     const bootScreen = document.getElementById('boot-screen');
     const bootText = document.getElementById('boot-text');
-    if (!bootScreen) return;
+    
+    // ПРОВЕРКА: Ако един от двата елемента липсва, скриваме екрана веднага, за да не пречи
+    if (!bootScreen || !bootText) {
+        if (bootScreen) bootScreen.style.display = 'none';
+        return;
+    }
 
     let i = 0;
     const interval = setInterval(() => {
@@ -174,30 +179,60 @@ function runBoot() {
         }
     }, 500);
 }
-// Извикай runBoot() само на началната страница
-if(window.location.pathname.endsWith('index.html') || window.location.pathname === '/') {
-    runBoot();
-}
-const terminalInput = document.getElementById('terminal-input');
 
-if (terminalInput) {
-    terminalInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            const cmd = terminalInput.value.toLowerCase().trim();
-            executeCommand(cmd);
-            terminalInput.value = ""; // Изчиства входа след команда
-        }
-    });
-}
+// По-сигурен начин за стартиране:
+document.addEventListener('DOMContentLoaded', () => {
+    // Стартираме буут екрана само ако сме на началната страница
+    if(window.location.pathname.endsWith('index.html') || window.location.pathname.endsWith('/') || window.location.pathname === '') {
+        runBoot();
+    }
+
+    // Терминал логикаиф
+    const terminalInput = document.getElementById('terminal-input');
+    if (terminalInput) {
+        terminalInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = terminalInput.value.toLowerCase().trim();
+                // Увери се, че функцията executeCommand е дефинирана някъде в твоя скрипт!
+                if (typeof executeCommand === "function") {
+                    executeCommand(cmd);
+                } else {
+                    console.error("Грешка: Функцията executeCommand не е намерена!");
+                }
+                terminalInput.value = ""; 
+            }
+        });
+    }
+});
 
 function executeCommand(cmd) {
-    switch(cmd) {
+    switch (cmd) {
+
         case 'help':
-            alert("ДОСТЪПНИ КОМАНДИ:\n> alert - Активира Бойна Тревога\n> safe - Деактивира Тревога\n> scan - Стартира дълбоко сканиране\n> crew - Списък на екипажа\n> self-destruct - !!! ОПАСНО !!!\n> clear - Изчиства конзолата");
+            alert(
+                "ДОСТЪПНИ КОМАНДИ:\n" +
+                "> alert - Активира Бойна Тревога\n" +
+                "> safe - Деактивира Тревога\n" +
+                "> scan - Стартира дълбоко сканиране\n" +
+                "> crew - Списък на екипажа\n" +
+                "> warp - Warp скок\n" +
+                "> stealth - Stealth режим\n" +
+                "> logs - Тайни логове\n" +
+                "> self-destruct - !!! ОПАСНО !!!\n" +
+                "> clear - Изчиства конзолата"
+            );
+            break;
+
+        case 'override':
+            document.body.innerHTML =
+                "<h1 style='color:#0f0; text-align:center; margin-top:20%; font-family:monospace;'>" +
+                "SYSTEM OVERRIDDEN BY EXTERNAL SOURCE...<br>[ACCESSING CONFIDENTIAL FILES]" +
+                "</h1>";
+            setTimeout(() => location.reload(), 3000);
             break;
 
         case 'alert':
-            toggleRedAlert(true); // Функцията, която направихме преди
+            toggleRedAlert(true);
             break;
 
         case 'safe':
@@ -215,28 +250,30 @@ function executeCommand(cmd) {
         case 'crew':
             window.location.href = 'crew.html';
             break;
-// Вътре в switch(cmd) блока на executeCommand:
-case 'warp':
-    activateWarpDrive();
-    break;
 
-case 'stealth':
-    toggleStealthMode();
-    break;
+        case 'warp':
+            activateWarpDrive();
+            break;
 
-case 'logs':
-    showSecretLogs();
-    break;
+        case 'stealth':
+            toggleStealthMode();
+            break;
 
-case 'self-destruct':
-    initiateSelfDestruct();
-    break;
+        case 'logs':
+            showSecretLogs();
+            break;
+
         default:
-            // Ефект за грешна команда
-            terminalInput.style.color = "red";
-            setTimeout(() => terminalInput.style.color = "var(--neon-blue)", 1000);
+            const terminalInput = document.getElementById('terminal-input');
+            if (terminalInput) {
+                terminalInput.style.color = "red";
+                setTimeout(() => {
+                    terminalInput.style.color = "var(--neon-blue)";
+                }, 1000);
+            }
     }
 }
+
 
 function playBeep(frequency = 440, duration = 0.1) {
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -419,10 +456,7 @@ function simulateData() {
     }, 1000);
 }
 simulateData();
-if (cmd === 'override') {
-    document.body.innerHTML = "<h1 style='color:#0f0; text-align:center; margin-top:20%; font-family:monospace;'>SYSTEM OVERRIDDEN BY EXTERNAL SOURCE... <br> [ACCESSING CONFIDENTIAL FILES]</h1>";
-    setTimeout(() => location.reload(), 3000);
-}
+
 function simulateLiveStatus() {
     const fuelElement = document.getElementById('stat-fuel');
     const speedElement = document.getElementById('stat-speed');
